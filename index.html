@@ -147,9 +147,9 @@ figure.ng{opacity:.6}figure.ng em.pl{background:#8a9aa0}
 <script>{
 const S=[{"id": "tumon", "n": "タモンビーチ", "a": "T", "h": 2, "k": "day", "d": 0}, {"id": "ypao", "n": "イパオビーチ", "a": "T", "h": 1, "k": "day", "d": 0}, {"id": "tumonnight", "n": "ホテルロード", "a": "T", "h": 2, "k": "night", "d": 0}, {"id": "dfs", "n": "Tギャラリア", "a": "T", "h": 1.5, "k": "flex", "d": 0}, {"id": "lovers", "n": "恋人岬", "a": "T", "h": 1, "k": "day", "d": 0.2}, {"id": "micronesia", "n": "マイクロネシアモール", "a": "T", "h": 2, "k": "flex", "d": 0.2}, {"id": "gpo", "n": "グアム・プレミア・アウトレット", "a": "T", "h": 2, "k": "flex", "d": 0.2}, {"id": "tanguisson", "n": "タンギッソンビーチ", "a": "T", "h": 1.5, "k": "day", "d": 0.25}, {"id": "plaza", "n": "スペイン広場", "a": "H", "h": 0.5, "k": "day", "d": 0.25}, {"id": "basilica", "n": "大聖堂", "a": "H", "h": 0.5, "k": "day", "d": 0.25}, {"id": "latte", "n": "ラッテストーン公園", "a": "H", "h": 0.5, "k": "day", "d": 0.25}, {"id": "agueda", "n": "アプガン砦", "a": "H", "h": 0.5, "k": "day", "d": 0.25}, {"id": "chamorrov", "n": "チャモロビレッジ", "a": "H", "h": 2, "k": "wed", "d": 0.25}, {"id": "asan", "n": "太平洋戦争国立歴史公園", "a": "S", "h": 0.5, "k": "day", "d": 0.35}, {"id": "cetti", "n": "セッティ湾展望台", "a": "S", "h": 0.5, "k": "day", "d": 0.8}, {"id": "umatac", "n": "ウマタック湾", "a": "S", "h": 0.5, "k": "day", "d": 1}, {"id": "soledad", "n": "ソレダッド砦", "a": "S", "h": 0.5, "k": "day", "d": 1}, {"id": "inarajan", "n": "イナラハン天然プール", "a": "S", "h": 1.5, "k": "day", "d": 1}, {"id": "talofofo", "n": "タロフォフォの滝", "a": "S", "h": 1.5, "k": "day", "d": 0.75}, {"id": "yokoi", "n": "横井ケーブ", "a": "S", "h": 0.5, "k": "day", "d": 0.75}, {"id": "cocos", "n": "ココス島", "a": "S", "h": 5, "k": "day", "d": 1.1}, {"id": "ritidian", "n": "リティディアンポイント", "a": "N", "h": 2.5, "k": "day", "d": 0.7}, {"id": "shoot", "n": "射撃場", "a": "T", "h": 1.5, "k": "day", "d": 0.1}, {"id": "sky", "n": "スカイダイビング", "a": "T", "h": 3, "k": "day", "d": 0.2}, {"id": "para", "n": "パラセーリング・ジェットスキー", "a": "T", "h": 2, "k": "day", "d": 0.1}, {"id": "dolphin", "n": "イルカウォッチング", "a": "T", "h": 3.5, "k": "morning", "d": 0.1}, {"id": "fish", "n": "フィッシュアイ海中展望塔", "a": "H", "h": 1.5, "k": "day", "d": 0.35}, {"id": "show", "n": "サンセットディナーショー", "a": "T", "h": 3, "k": "night", "d": 0.1}, {"id": "tarza", "n": "ターザ・ウォーターパーク", "a": "T", "h": 3, "k": "day", "d": 0.1}];
 const by={};S.forEach(s=>by[s.id]=s);
-const REC=["tumon","ypao","tumonnight","dfs","lovers","micronesia","gpo","plaza","basilica","latte","agueda","chamorrov","asan","cetti","umatac","soledad","inarajan","talofofo","yokoi","shoot"];
+const REC=["ypao","tumonnight","lovers","micronesia","plaza","basilica","latte","agueda","chamorrov","asan","cetti","umatac","soledad","inarajan","talofofo","yokoi","shoot"];
 const ROUTE=["asan","cetti","umatac","soledad","cocos","inarajan","talofofo","yokoi"];
-const KEY="guam-sel-v1";
+const KEY="guam-sel-v2";
 let sel,dep="mon";
 try{const v=JSON.parse(localStorage.getItem(KEY)||"null");sel=new Set(v?v.sel:REC);if(v&&v.dep)dep=v.dep}catch(e){sel=new Set(REC)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({sel:[...sel],dep}))}catch(e){}};
@@ -224,11 +224,10 @@ function renderDay(d,P){
   if(d===1)line(18.25,"グアム着 → 入国・ホテルへ",1);
   let t=8.5,lunch=false;
   const day=[...D.day].sort((a,b)=>(b.morning?1:0)-(a.morning?1:0));
-  day.forEach(u=>u.steps.forEach(s=>{
-    if(!lunch&&t>=12&&!s.mv){line(t,"昼ごはん");t+=1;lunch=true}
+  day.forEach(u=>{if(!lunch&&t>=11.75){line(t,"昼ごはん");t+=1;lunch=true}u.steps.forEach(s=>{
     if(s.mv){if(s.mv>=.2)line(t,`${s.txt}（${hrs(s.mv)}）`,1);t+=s.mv}
     else{line(t,`<b>${esc(by[s.id].n)}</b>（${hrs(s.h)}）`);t+=s.h}
-  }));
+  })});
   if(day.length&&!lunch&&t>11){line(t,"昼ごはん");t+=1}
   if(day.length)line(t,"ホテルで休憩",1);
   let n=d===1?19.5:18.5;
